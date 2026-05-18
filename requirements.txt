@@ -55,7 +55,7 @@ streamlit>=1.30.0
 pyvisa>=1.13.0
 
 # --- Optional: ONNX edge deployment ---
-onnx>=1.14.0
+onnx>=1.21.0
 onnxruntime>=1.16.0
 
 # --- Optional: PDF reports (pdf extra) ---
