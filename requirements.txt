@@ -56,7 +56,7 @@ pyvisa>=1.13.0
 
 # --- Optional: ONNX edge deployment ---
 onnx>=1.14.0
-onnxruntime>=1.16.0
+onnxruntime>=1.24.3
 
 # --- Optional: PDF reports (pdf extra) ---
 markdown>=3.4
