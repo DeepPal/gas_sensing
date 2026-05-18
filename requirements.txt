@@ -61,7 +61,7 @@ onnxruntime>=1.16.0
 # --- Optional: PDF reports (pdf extra) ---
 markdown>=3.4
 weasyprint>=56.0
-pypandoc>=1.11
+pypandoc>=1.17
 
 # --- Dev tools ---
 pytest>=7.0
