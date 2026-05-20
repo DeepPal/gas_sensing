@@ -156,6 +156,31 @@ data/processed/
 !models/registry/.gitkeep
 
 # =============================================================================
+# Secrets & Credentials — NEVER COMMIT THESE
+# =============================================================================
+# Google Cloud / GCP service account keys
+*-service-account*.json
+*service_account*.json
+*-credentials.json
+*credentials*.json
+*-key.json
+*serviceaccount*.json
+# Any file that looks like a GCP project key (project-id-<hex>.json)
+*-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].json
+# General secret files
+.env
+.env.*
+*.pem
+*.p12
+*.pfx
+*.key
+secrets/
+secrets.json
+secret*.json
+api_keys*.json
+token*.json
+
+# =============================================================================
 # Separate sub-projects (tracked here temporarily; should move to own repos)
 # =============================================================================
 # PDMS_Ring_Rectum Sensor/ — standalone CCS200 hardware project; see its own README
