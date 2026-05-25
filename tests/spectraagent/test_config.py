@@ -427,6 +427,10 @@ def test_start_simulate_repeated_start_stop_cycles_persist_clean_sessions():
                 timestamps = [_parse_event_ts(str(event["ts"])) for event in events]
                 assert timestamps == sorted(timestamps)
 
+            # Session IDs are second-precision timestamps. Sleep long enough that
+            # the next start() call always lands in a new second.
+            time.sleep(1.1)
+
         # Server remains responsive after repeated cycle transitions.
         final_health = httpx.get(health_url, timeout=2)
         assert final_health.status_code == 200
