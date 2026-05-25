@@ -113,7 +113,7 @@ class ReproducibilityManifest:
                 (
                     f"{dist.metadata['Name']}=={dist.version}"
                     for dist in importlib.metadata.distributions()
-                    if dist.metadata.get("Name")
+                    if dist.metadata.get("Name")  # type: ignore[attr-defined]
                 ),
                 key=str.lower,
             )

@@ -124,12 +124,12 @@ class SimulationDriver(AbstractHardwareDriver):
             from src.simulation.gas_response import SpectralSimulator
             from src.simulation.noise_model import SpectrometerNoise
             self._sim = SpectralSimulator(
-                cfg,
+                cfg,  # type: ignore[arg-type]
                 noise_model=SpectrometerNoise(integration_time_s=integration_time_ms / 1000.0),
                 rng=np.random.default_rng(0),
             )
             self._cfg = cfg
-            self._wavelengths: np.ndarray = cfg.wavelengths  # type: ignore[union-attr]
+            self._wavelengths: np.ndarray = cfg.wavelengths  # type: ignore[attr-defined]
             self._physics_available = True
         except ImportError:
             # Fallback: simple Lorentzian if simulation package unavailable
@@ -151,7 +151,7 @@ class SimulationDriver(AbstractHardwareDriver):
         self._connected = False
 
     def get_wavelengths(self) -> np.ndarray:
-        return self._wavelengths.copy()
+        return self._wavelengths.copy()  # type: ignore[no-any-return]
 
     # ── Frame generation ─────────────────────────────────────────────────
 
@@ -180,7 +180,7 @@ class SimulationDriver(AbstractHardwareDriver):
         else:
             # Active exposure
             elapsed_exposure = phase - self._clean_air_s
-            analyte_name = self._cfg.analytes[0].name if self._cfg.analytes else "Gas"
+            analyte_name = self._cfg.analytes[0].name if self._cfg.analytes else "Gas"  # type: ignore[attr-defined]
             concs = {analyte_name: self._analyte_conc}
 
         spectrum, _ = self._sim.spectrum_at_state(

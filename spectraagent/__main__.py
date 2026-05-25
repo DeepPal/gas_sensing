@@ -522,7 +522,7 @@ def _http_status_ok(url: str, timeout: float = 2.0) -> bool:
     try:
         req = Request(url, headers={"User-Agent": "SpectraAgent/1.0"})
         with urlopen(req, timeout=timeout) as response:
-            return response.status == 200
+            return response.status == 200  # type: ignore[no-any-return]
     except Exception:
         return False
 
