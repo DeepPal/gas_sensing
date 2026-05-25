@@ -188,7 +188,10 @@
       "Bash(git reset *)",
       "Bash(git am *)",
       "Bash(grep -n \"st.stop\\(\\)\\\\|return.*mode not chosen\\\\|return$\" dashboard/agentic/tab.py)",
-      "Bash(git apply *)"
+      "Bash(git apply *)",
+      "Bash(python scripts/check_repo_hygiene.py)",
+      "Bash(ls tests/spectraagent/physics/)",
+      "Bash(cat tests/spectraagent/physics/__init__.py)"
     ]
   }
 }
