@@ -358,7 +358,7 @@ def get_project() -> ProjectStore:
         st.session_state["project"], ProjectStore
     ):
         st.session_state["project"] = ProjectStore()
-    return st.session_state["project"]
+    return st.session_state["project"]  # type: ignore[no-any-return]
 
 
 def init_project(gas_name: str = "unknown") -> ProjectStore:

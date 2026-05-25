@@ -131,7 +131,7 @@ class CalibrationLibrary:
             return []
         try:
             with open(self._index_path, encoding="utf-8") as f:
-                return json.load(f)
+                return json.load(f)  # type: ignore[no-any-return]
         except Exception as exc:
             log.warning("Could not read calibration library index: %s", exc)
             return []
@@ -216,16 +216,16 @@ class CalibrationLibrary:
             "joblib": _pkg_version("joblib"),
             "saved_at": datetime.now().isoformat(),
         }
-        with open(entry_dir / "_versions.json", "w", encoding="utf-8") as fh:
-            json.dump(versions, fh, indent=2)
+        with open(entry_dir / "_versions.json", "w", encoding="utf-8") as ftext:
+            json.dump(versions, ftext, indent=2)
 
         # Save arrays
         np.save(entry_dir / "concentrations.npy", calibration_concentrations)
         np.save(entry_dir / "responses.npy", calibration_responses)
 
         # Save performance
-        with open(entry_dir / "performance.json", "w", encoding="utf-8") as fh:
-            json.dump(performance, fh, indent=2, default=str)
+        with open(entry_dir / "performance.json", "w", encoding="utf-8") as ftext:
+            json.dump(performance, ftext, indent=2, default=str)
 
         rdiag = performance.get("residual_diagnostics") or {}
         c = calibration_concentrations

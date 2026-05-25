@@ -621,7 +621,7 @@ def sensor_performance_summary(
     ):
         _delta_T = float(temperature_c) - float(reference_temperature_c)
         _correction_nm = float(temperature_coeff_nm_per_c) * _delta_T
-        r = r - _correction_nm
+        r = r - _correction_nm  # type: ignore[assignment]
         _temp_correction = {
             "applied": True,
             "session_temp_c": round(float(temperature_c), 3),

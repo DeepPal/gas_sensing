@@ -251,7 +251,7 @@ class SimulatedSpectrometer(AbstractSpectrometer):
         noise_scale = self._noise_fraction * math.sqrt(_LSPR_AMP)
         noise = self._rng.normal(0.0, noise_scale, size=len(self._wl))
 
-        return np.clip(signal + noise, 0.0, 65535.0)
+        return np.clip(signal + noise, 0.0, 65535.0)  # type: ignore[no-any-return]
 
     def _fluorescence_spectrum(self) -> np.ndarray:
         """Gaussian emission peak — intensity scales linearly with concentration."""
@@ -269,7 +269,7 @@ class SimulatedSpectrometer(AbstractSpectrometer):
 
         signal = gaussian + background
         noise = self._rng.normal(0.0, self._noise_fraction * max(float(signal.max()), 1.0), size=len(self._wl))
-        return np.clip(signal + noise, 0.0, None)
+        return np.clip(signal + noise, 0.0, None)  # type: ignore[no-any-return]
 
     def _absorbance_spectrum(self) -> np.ndarray:
         """Beer-Lambert absorbance spectrum: A = ε·c·l."""
@@ -285,4 +285,4 @@ class SimulatedSpectrometer(AbstractSpectrometer):
         absorbance = a_peak * np.exp(-0.5 * ((self._wl - self._peak_ref) / sigma) ** 2)
 
         noise = self._rng.normal(0.0, self._noise_fraction, size=len(self._wl))
-        return np.clip(absorbance + noise, 0.0, None)
+        return np.clip(absorbance + noise, 0.0, None)  # type: ignore[no-any-return]

@@ -549,3 +549,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/ENGINEERING_STANDARDS.md](docs/
 - `validation` – Run comprehensive system validation
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+## Key Reference Documents
+
+| Document | Purpose |
+| -------- | ------- |
+| [CHANGELOG.md](CHANGELOG.md) | Versioned change history |
+| [REMAINING_WORK.md](REMAINING_WORK.md) | Tracked open work items |
+| [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md) | Deployment readiness checklist |
+| [.github/workflows/security.yml](.github/workflows/security.yml) | Security gate definitions |
