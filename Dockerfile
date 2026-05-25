@@ -127,7 +127,8 @@ FROM runtime-base AS test
 COPY pyproject.toml ./
 RUN pip install --no-cache-dir -e ".[dev]"
 
-COPY tests/ ./tests/
+COPY scripts/ ./scripts/
+COPY tests/   ./tests/
 
 CMD ["sh", "-c", \
      "pytest -q --tb=short -m 'not reliability' tests/ && mypy src --ignore-missing-imports --follow-imports=skip"]
