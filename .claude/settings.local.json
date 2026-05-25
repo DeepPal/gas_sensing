@@ -181,7 +181,14 @@
       "Bash(/c/Users/deepp/Desktop/Chula_Work/PRojects/Main_Research_Chula/.venv/Scripts/python.exe -m mypy src/scientific/residual_diagnostics.py src/scientific/publication_tables.py --no-site-packages --ignore-missing-imports)",
       "Bash(grep -n \"sensor_performance_summary\\\\|lod_bootstrap\\\\|calculate_lod\\\\|from.*lod\" spectraagent/webapp/agents/*.py)",
       "Bash(python -c \"import ast; tree=ast.parse\\(open\\('src/scientific/regression.py'\\).read\\(\\)\\); [print\\(n.name\\) for n in ast.walk\\(tree\\) if isinstance\\(n, ast.FunctionDef\\)]\")",
-      "Bash(xargs wc -l)"
+      "Bash(xargs wc -l)",
+      "Bash(python -m json.tool .claude/settings.local.json)",
+      "Bash(git config *)",
+      "Bash(git format-patch *)",
+      "Bash(git reset *)",
+      "Bash(git am *)",
+      "Bash(grep -n \"st.stop\\(\\)\\\\|return.*mode not chosen\\\\|return$\" dashboard/agentic/tab.py)",
+      "Bash(git apply *)"
     ]
   }
 }

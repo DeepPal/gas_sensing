@@ -163,3 +163,8 @@ data/processed/
 # spectrometer_webapp/      — independent Flask webapp
 # n8n/                      — n8n workflow automation config
 # These are excluded from linting and CI by pyproject.toml [tool.ruff] exclude.
+
+# =============================================================================
+# Tool-generated artifacts
+# =============================================================================
+.playwright-mcp/

@@ -248,7 +248,7 @@ def render_agentic_pipeline_tab() -> None:
                 if st.button("Use Simulation", key="qs_sim", use_container_width=True):
                     ss["ap_quick_start_chosen"] = "sim"
                     st.rerun()
-            st.stop()
+            return  # mode not chosen yet — don't render the rest of this tab
 
         # ── Show chosen mode badge ────────────────────────────────────────
         _mode_map = {
@@ -3435,7 +3435,7 @@ def render_agentic_pipeline_tab() -> None:
                 st.caption(f"- Drift gate failed: {_drift_export:.3f} nm > 2.0 nm")
             if not _export_override:
                 st.info("Enable override checkbox to export with explicit quality flags.")
-                st.stop()
+                return
             st.warning("⚠️ Override enabled — exports will include quality flags metadata.")
         elif not ss.get("ap_model_trained"):
             st.info("ℹ️ No model trained yet — report and archive will not contain calibration metrics.")
